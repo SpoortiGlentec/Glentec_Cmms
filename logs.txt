@@ -1,0 +1,1 @@
+docker exec atlas-cmms-backend grep -A2 "publicMinioClient" /app/classes/com/grash/service/MinioService.java 2>/dev/null || echo "File not found in classes - checking JAR..." && docker exec atlas-cmms-backend unzip -p /app/my-spring-boot-app.jar BOOT-INF/classes/com/grash/service/MinioService.class | strings | grep publicMinioClient
